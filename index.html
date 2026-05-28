@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>纸上清鲜：《随园食单》信息可视化设计</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入思源宋体以契合故宫风格 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="seal">袁</span>
+            纸上清鲜
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero">首页</a></li>
+            <li><a href="#data-source">数据来源</a></li>
+            <li><a href="#data-governance">数据治理</a></li>
+            <li><a href="#instruction-system">Instruction规范</a></li>
+            <li><a href="#json-prompt">JSON Prompt</a></li>
+            <li><a href="#narrative-architecture">叙事架构</a></li>
+            <li><a href="#final-results">最终成果</a></li>
+        </ul>
+    </nav>
+
+    <!-- 1. Hero 首页 -->
+    <header id="hero" class="section">
+        <div class="hero-content animate-on-scroll">
+            <h1 class="hero-title">纸上清鲜</h1>
+            <p class="hero-subtitle">《随园食单》信息可视化设计</p>
+            <p class="hero-desc">从数据收集治理到叙事生成的可视化工作流</p>
+        </div>
+    </header>
+
+    <!-- 2. Data Source (数据来源) -->
+    <section id="data-source" class="section has-border bg-light">
+        <div class="container animate-on-scroll">
+            <h2 class="section-title">数据来源 <span>/ Data Source</span></h2>
+            <div class="split-layout">
+                <div class="split-left">
+                    <div class="img-placeholder" style="height: 380px;">
+                        <span>（此处展示原始数据截图：如OCR古籍文本、文献源图等）</span>
+                    </div>
+                </div>
+                <div class="split-right">
+                    <div class="text-card">
+                        <h3>多维度基础档案采集</h3>
+                        <p>本项目的基础数据源自古籍文献的全量数字化扫描与解构。我们将宏大的篇章碎片化，提取出支撑整个科普体系的核心常量。</p>
+                        <ul class="data-list">
+                            <li><strong>文本数据：</strong>《随园食单》全本原文及句法拆构</li>
+                            <li><strong>分类数据：</strong>食材类目谱系（水族、特牲、杂素等）</li>
+                            <li><strong>时空数据：</strong>物候时令分布与历史地理地域</li>
+                            <li><strong>工艺数据：</strong>中式烹饪技法的频次与种类体系</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Data Governance (数据治理) -->
+    <section id="data-governance" class="section">
+        <div class="container animate-on-scroll">
+            <h2 class="section-title">数据治理 <span>/ Data Governance</span></h2>
+            
+            <div class="process-compare">
+                <div class="process-card before">
+                    <h3>治理前 / 原始语料</h3>
+                    <pre>
+【水族无鳞单】
+“鳝鱼，拆骨煎炒，以菜籽油为上…”
+                    </pre>
+                </div>
+                <div class="process-arrow">➔</div>
+                <div class="process-card after">
+                    <h3>治理后 / 结构化档案</h3>
+                    <pre>
+{
+  "category": "水族无鳞",
+  "ingredient": "鳝鱼",
+  "technique": ["拆骨", "煎炒"],
+  "seasoning": "菜籽油"
+}
+                    </pre>
+                </div>
+            </div>
+
+            <div class="governance-desc">
+                <p>通过严格的数据清洗、标签提取与分类重构，将庞杂且非结构化的古文辞藻，蒸馏为符合“清代文人实验室”标准的机器可读档案结构，彻底统一全图字段规范。</p>
+            </div>
+            
+            <div class="stats-gallery mt-50">
+                <h3 class="sub-title">数据治理成果统计模型</h3>
+                <div class="gallery">
+                    <div class="gallery-item stat-card">
+                        <div class="img-placeholder">（词频统计图）</div>
+                        <h4>文献高频词云阵列</h4>
+                    </div>
+                    <div class="gallery-item stat-card">
+                        <div class="img-placeholder">（食材分类图）</div>
+                        <h4>食材分类图谱树</h4>
+                    </div>
+                    <div class="gallery-item stat-card">
+                        <div class="img-placeholder">（工艺占比图）</div>
+                        <h4>烹饪技法流向体系</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Instruction System (instruction 规范) -->
+    <section id="instruction-system" class="section has-border bg-light">
+        <div class="container animate-on-scroll">
+            <h2 class="section-title">Instruction 规范 <span>/ AI Control System</span></h2>
+            <p class="section-desc">制定极其严格的文字指令，强制约束大模型的视觉走向，确立信息图与插画的本质区别。</p>
+            <div class="split-layout reverse">
+                <div class="split-left">
+                    <div class="instruction-block">
+                        <h4>[System Prompt] 核心视觉准则</h4>
+                        <code>
+<span class="keyword">构图控制：</span>强制A3竖版排版，四周留白10mm边缘。<br>
+<span class="keyword">风格控制：</span>摒弃现代3D厚涂感，采用宋代工笔平整铁线描。<br>
+<span class="keyword">色彩控制：</span>高频数据平涂松烟浓墨，低频数据退色为薄青水色。<br>
+<span class="keyword">数据映射：</span>数据不依赖线框，直接埋点于图谱截面纹理中。<br>
+                        </code>
+                    </div>
+                </div>
+                <div class="split-right">
+                    <div class="img-placeholder" style="height: 250px;">
+                        <span>（此处展示：对应视觉控制下的排版结构生成示意图）</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. JSON Prompt System (JSON Prompt 体系) -->
+    <section id="json-prompt" class="section">
+        <div class="container animate-on-scroll">
+            <h2 class="section-title">JSON Prompt 体系 <span>/ Parameterized Generation</span></h2>
+            <p class="section-desc">将人类设计的 instruction 语法逻辑直接转译为代码级格式架构，通过严密的 JSON Prompt 喂入渲染引擎。</p>
+            
+            <div class="code-editor">
+                <div class="editor-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="filename">blueprint_suiyuan.json</span>
+                </div>
+                <div class="editor-body">
+<pre><code>{
+  <span class="key">"visual_style"</span>: <span class="string">"gongbi_traditional_flat"</span>,
+  <span class="key">"layout"</span>: <span class="string">"hanging_scroll_vertical_a3"</span>,
+  <span class="key">"color_system"</span>: {
+    <span class="key">"major_data"</span>: <span class="string">"mineral_dark_black"</span>,
+    <span class="key">"minor_data"</span>: <span class="string">"diluted_cyan_wash"</span>,
+    <span class="key">"background"</span>: <span class="string">"aged_ivory_rice_paper"</span>
+  },
+  <span class="key">"data_schema"</span>: {
+    <span class="key">"architecture"</span>: <span class="string">"12_column_invisible_grid"</span>,
+    <span class="key">"negative_space"</span>: <span class="string">"large_sky_blank_70_percent"</span>
+  },
+  <span class="key">"rendering_constraints"</span>: [
+    <span class="string">"strictly_no_3d_perspective"</span>,
+    <span class="string">"no_volumetric_lighting"</span>,
+    <span class="string">"must_show_solid_outlines"</span>
+  ]
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Narrative Architecture (叙事架构) -->
+    <section id="narrative-architecture" class="section has-border bg-light">
+        <div class="container animate-on-scroll">
+            <h2 class="section-title">叙事架构 <span>/ Workflow Architecture</span></h2>
+            <div class="flow-chart mt-50">
+                <div class="flow-node">
+                    <div class="node-icon">01</div>
+                    <h4>数据采集</h4>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node">
+                    <div class="node-icon">02</div>
+                    <h4>数据治理</h4>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node highlight-node">
+                    <div class="node-icon">03</div>
+                    <h4>Instruction规范</h4>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node highlight-node">
+                    <div class="node-icon">04</div>
+                    <h4>JSON Prompt</h4>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node">
+                    <div class="node-icon">05</div>
+                    <h4>视觉映射</h4>
+                </div>
+                <div class="flow-arrow"></div>
+                <div class="flow-node final">
+                    <div class="node-icon check">✓</div>
+                    <h4>信息图生成</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Final Infographics (最终信息图成果) -->
+    <section id="final-results" class="section">
+        <div class="container animate-on-scroll">
+            <h2 class="section-title">最终信息图成果 <span>/ Final Infographics Exhibition</span></h2>
+            
+            <div class="waterfall-gallery mt-50">
+                <div class="waterfall-item">
+                    <div class="img-placeholder tall">（第一卷：鱼类单 成图）</div>
+                </div>
+                <div class="waterfall-item">
+                    <div class="img-placeholder short">（第二卷：肉类单 成图）</div>
+                </div>
+                <div class="waterfall-item">
+                    <div class="img-placeholder medium">（第三卷：素菜单 成图）</div>
+                </div>
+                <div class="waterfall-item">
+                    <div class="img-placeholder tall">（第四卷：点心单 成图）</div>
+                </div>
+                <div class="waterfall-item">
+                    <div class="img-placeholder short">（第五卷：茶酒单 成图）</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <span class="seal">袁</span>
+            <p>随园食单 · 数字化可视化研究档案库 &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
